@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At offset zero, a start at index two gives the prime three. In the indexing convention, a start at index one would give the prime two.",
+      "clause": "prime-indexing",
+      "conclusion": "Each factor is the designated prime divided by one less than that prime. Rational arithmetic preserves the exact factors and their ordering in the threshold comparisons.",
+      "definitions": "The nth prime in the source has one-based indexing. Nat.nth lists primes from index zero, so subtracting one from the index plus the offset gives the required prime.",
+      "dependencies": "Nat.nth and Nat.Prime supply the prime enumeration, Finset.range supplies the offsets, and rational division supplies the factor.",
+      "hypotheses": "Every start used by the quantified statement is at least two. Adding a natural offset keeps the one-based index positive and makes the subtraction by one exact.",
+      "nonvacuity": "The prime sequence is infinite, so every finite range of offsets at each allowed start has a prime available. Each prime in those ranges has a positive denominator.",
+      "quantifiers": "The product factor is specified for every offset in the range from zero up to the product length, with the endpoint of the range excluded.",
+      "scope_and_credit": "Zelinsky introduces the prime notation on page thirty-five in his account of the threshold length that he credits to K. Norton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A candidate length of one uses the empty product for its shorter prefix. The positive-length condition makes subtraction by one agree with the intended count.",
+      "clause": "threshold-length",
+      "conclusion": "The shorter product is strictly below two and the product of the stated length is strictly above two. Together they characterize the first crossing.",
+      "definitions": "The previous rational product uses one fewer factor than the given length. The product at that length then includes the next consecutive prime factor.",
+      "dependencies": "The target defines the comparison using Mathlib products and rational order. Prime-product divergence and strict growth explain the existence and uniqueness of the source definition.",
+      "hypotheses": "The threshold relation requires a positive natural length and strict inequalities on both sides of two. The starts are at least two because the central index is at least three.",
+      "nonvacuity": "The Euler product over primes diverges and deleting a finite prefix leaves the tail unbounded. At every allowed start the first prime is at least three and all factors use odd primes. A nonempty product has odd numerator and even denominator before reduction and cannot equal two. All factors exceed one, giving a unique crossing.",
+      "quantifiers": "Equation Eighty specifies one positive length for each start at index two or later. The Lean witnesses select those lengths at the three starts of a tested index.",
+      "scope_and_credit": "The two threshold inequalities are exactly those of Equation Eighty on page thirty-five. Zelinsky attributes this length to K. Norton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the length is one, the shorter range contains no offset and the longer range contains just offset zero.",
+      "clause": "empty-product",
+      "conclusion": "An empty prefix has value one, as in the frozen manuscript. In particular, it satisfies the lower-side comparison with two.",
+      "definitions": "Finset.range at zero is empty, and Finset.prod over that set is the multiplicative identity in the rationals.",
+      "dependencies": "The multiplicative identity is supplied by Finset.prod and the rational multiplication instance in Mathlib.",
+      "hypotheses": "Prime indices used by the witnesses are at least two and the crossing lengths are positive naturals. The shorter prefix can have length zero.",
+      "nonvacuity": "The empty prefix has a defined rational value, and prime factors at all the allowed starts have nonzero denominators when a range is nonempty.",
+      "quantifiers": "The empty-product convention applies to any permitted start, including a preceding prefix of length zero in a test of a candidate length of one.",
+      "scope_and_credit": "The frozen assumptions make explicit the conventional empty-product value used when reading the product in Equation Eighty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest central index, three, the three threshold starts are two, three and four. All are within the domain of Equation Eighty.",
+      "clause": "integer-second-difference",
+      "conclusion": "The integer expression uses exactly the coefficients from the displayed definition of the second difference, in the same sign convention, and admits negative values.",
+      "definitions": "The displayed difference uses the following length plus the preceding length minus twice the central length. Each of the three lengths is cast to the integers first.",
+      "dependencies": "The construction only uses the three threshold tests and integer addition, multiplication, subtraction and order from Mathlib.",
+      "hypotheses": "The central index is at least three so that the preceding index is at least two. Each length must satisfy the same threshold relation at its corresponding start.",
+      "nonvacuity": "Existence and uniqueness of the threshold lengths gives a well-defined integer difference at every central index in the domain.",
+      "quantifiers": "For each quantified witness, the target selects one length at the preceding index, one at the central index, and one at the following index.",
+      "scope_and_credit": "The signed definition comes from Zelinsky’s display immediately preceding his numbered questions on page forty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A bound of zero still requires a central index of at least three. Using a bound equal to a known negative index makes that index ineligible as the witness for the bound.",
+      "clause": "unbounded-negative-indices",
+      "conclusion": "The final strict comparison asks for a negative second difference at the witness. The set whose infinitude is tested consists of indices, and the same negative value may recur.",
+      "definitions": "An infinite subset of natural indices is unbounded. A set of indices exceeding every natural bound is infinite because each bounded subset of the naturals is finite.",
+      "dependencies": "The replacement of infinitude by unboundedness uses the order of the naturals and the existence and uniqueness of the three lengths at each index.",
+      "hypotheses": "A witness must have central index at least three, be strictly above the selected bound, and meet all three local threshold conditions.",
+      "nonvacuity": "Arbitrarily large natural indices lie in the domain of the three threshold lengths. Finding a negative difference beyond each bound is the substantive claim posed by the source.",
+      "quantifiers": "Every natural bound is universally quantified before a single greater natural index and its three lengths are existentially quantified.",
+      "scope_and_credit": "The target records Joshua Zelinsky’s independently numbered Question One, about negative second differences, on printed page forty-five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f25597701fa2b8158345bed653621ab91d10c9d7dedcde7ff4d371f55b4b9c6c",
+  "repository": "lean4human/L4H-20261212-015247-8735-NortonSecondDifferencesAreNegativeInfinitelyOften",
+  "reviewer_operation": "site-review-yUlXIPZwntFL2eTszFnmbhUU2njHVW3tlkYUw3X_I-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript contains the full first question of Zelinsky’s printed page forty-five, with the prime indexing and both strict threshold inequalities from Equation Eighty on printed page thirty-five. The exact source anchors cover prime indexing, positive threshold lengths and empty prefixes, the signed second difference and the requirement for negative values at arbitrarily large indices. The lower bound of three is forced by the preceding threshold start, and the order of the natural numbers makes the unbounded formulation equivalent to the original infinitude question.",
+  "source_digest": "a87784fcaaeb830d1383fff44828a6c39c7aa2646d53b9fb3aba365ec5f1543c",
+  "target_id": "proposition"
+}
