@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015247-8735-NortonSecondDifferencesAreNegativeInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_n$ be the $n$th prime, with $p_1=2$. For each $n\\ge 2$, define $a(n)$ to be the unique positive integer $k$ satisfying\n\n$$\\prod_{r=n}^{n+k-2}\\frac{p_r}{p_r-1}<2<\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}.$$\n\nFor $n\\ge 3$, define the second difference in $\\mathbb{Z}$ by\n\n$$f(n)=a(n+1)+a(n-1)-2a(n).$$\n\nAre there infinitely many indices $n$ for which $f(n)<0$? In quantified form, does the following hold?\n\n$$\\forall B\\in\\mathbb{N}\\;\\exists n\\in\\mathbb{N}\\quad (n\\ge 3\\;\\land\\;n>B\\;\\land\\;f(n)<0).$$",
+          "title": "Are the second differences of Norton threshold lengths negative infinitely often? (Zelinsky, Question 1)",
+          "value": "An answer would determine whether the first differences of Norton threshold lengths, which tend to infinity, decrease at infinitely many steps."
+        },
+        "zh": {
+          "statement": "设 $p_n$ 为第 $n$ 个素数，且 $p_1=2$。对每个 $n\\ge 2$，定义 $a(n)$ 为满足下式的唯一正整数 $k$。\n\n$$\\prod_{r=n}^{n+k-2}\\frac{p_r}{p_r-1}<2<\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}.$$\n\n对 $n\\ge 3$，在 $\\mathbb{Z}$ 中定义二阶差分\n\n$$f(n)=a(n+1)+a(n-1)-2a(n).$$\n\n是否有无穷多个索引 $n$ 满足 $f(n)<0$？也就是说，下列命题是否成立？\n\n$$\\forall B\\in\\mathbb{N}\\;\\exists n\\in\\mathbb{N}\\quad (n\\ge 3\\;\\land\\;n>B\\;\\land\\;f(n)<0).$$",
+          "title": "诺顿阈值长度的二阶差分是否无穷多次为负（泽林斯基第 1 问）",
+          "value": "诺顿阈值长度的一阶差分趋于无穷。此问考察这些一阶差分是否在无穷多个相邻步下降。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Joshua Zelinsky, On the Total Number of Prime Factors of an Odd Perfect Number, Integers 21 (2021), Article A76. Section Five, printed page forty-five, Question One. The threshold length is defined in Equation Eighty on printed page thirty-five.",
+        "path": "README.md",
+        "prior_credit": "K. Norton defined the threshold lengths. Joshua Zelinsky posed Question One and gave two examples of negative second differences immediately before it.",
+        "revision": "7b8ea940bee5cf10366ef410eaf812908cc6e95f",
+        "sha256": "a87784fcaaeb830d1383fff44828a6c39c7aa2646d53b9fb3aba365ec5f1543c"
+      },
+      "state": "preparing",
+      "target_digest": "385167cf4a5caf2814944c1fb238a042a39b931469c74818c499f5405afcea2f"
+    }
+  }
 }
