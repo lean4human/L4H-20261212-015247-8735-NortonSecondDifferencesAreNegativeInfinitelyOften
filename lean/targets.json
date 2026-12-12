@@ -24,6 +24,30 @@
           "value": "诺顿阈值长度的一阶差分趋于无穷。此问考察这些一阶差分是否在无穷多个相邻步下降。"
         }
       },
+      "review": {
+        "boundary_cases": "At central index three the preceding start is two. A length of one uses an empty shorter prefix with value one. The test requires strict crossing and strict negativity.",
+        "correspondence": {
+          "conclusion": "Every natural bound has a greater index in the source domain where the signed second difference is strictly negative.",
+          "correspondence": "Uniqueness of the three crossings makes the local length witnesses equivalent to the source’s threshold function values. Unboundedness and infinitude are equivalent for natural indices.",
+          "definitions": "Equation Eighty provides both strict sides of the threshold. Zero-based prime enumeration implements the one-based source notation, and the following, preceding and central lengths are combined as integers.",
+          "hypotheses": "Each threshold start must be at least two and the candidate length must be positive. A central index of at least three ensures the three consecutive starts are in the source domain.",
+          "reviewer": "site-review-yUlXIPZwntFL2eTszFnmbhUU2njHVW3tlkYUw3X_I-4",
+          "scope": "This is the complete first question. Its condition uses the sign of the second difference at an index and its quantification counts indices.",
+          "source_statement": "Zelinsky’s 2021 Question One on printed page forty-five asks whether infinitely many indices have negative second difference."
+        },
+        "dependencies": "The target imports Mathlib for prime enumeration, finite products and the natural, rational and integer operations. The source background comprises Equation Eighty and the displayed definition of the second difference.",
+        "domains": "Indices and lengths are natural numbers, prefix comparisons are rational and the second difference is an integer. The original rational factors and strict order have the same meaning in the real numbers.",
+        "evidence": {
+          "audit_sha256": "ba48dd216edefcc3c5b8765e220997a8f1600bf60eaee7ad2aa760d27da24146",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f25597701fa2b8158345bed653621ab91d10c9d7dedcde7ff4d371f55b4b9c6c"
+        },
+        "nonvacuity": "The prime product is unbounded even after removing a finite prefix, each factor exceeds one, and odd prime numerators prevent equality with two at every permitted start. Every crossing length in the source is therefore defined and unique.",
+        "preparer": "site-publication-7b8ea940bee5cf10366ef410eaf812908cc6e95f",
+        "reviewer": "site-review-yUlXIPZwntFL2eTszFnmbhUU2njHVW3tlkYUw3X_I-4",
+        "source_sha256": "a87784fcaaeb830d1383fff44828a6c39c7aa2646d53b9fb3aba365ec5f1543c",
+        "target_digest": "385167cf4a5caf2814944c1fb238a042a39b931469c74818c499f5405afcea2f"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "7b8ea940bee5cf10366ef410eaf812908cc6e95f",
         "sha256": "a87784fcaaeb830d1383fff44828a6c39c7aa2646d53b9fb3aba365ec5f1543c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "385167cf4a5caf2814944c1fb238a042a39b931469c74818c499f5405afcea2f"
     }
   }
